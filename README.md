@@ -27,7 +27,3 @@ Used GitHub Copilot in VS Code for requirement breakdown, implementation, and it
 - The app fetches the complete, finite Fake Store catalog in the browser. Infinite scrolling reveals the fetched products progressively; it does not request additional API pages.
 - Category options are derived from product data. The rich-content registry currently contains only the promotional banner.
 - No automated test suite is included.
-
-## Recording checklist
-
-Record the development session continuously with screen and microphone. In the final five minutes, demonstrate filtering and scrolling, move the banner by editing `afterRow`, explain the component registry, and discuss limitations.
