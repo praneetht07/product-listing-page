@@ -1,36 +1,33 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Product Listing Page
 
-## Getting Started
+A responsive product listing page built with Next.js, React, and TypeScript. Product data comes from the [Fake Store API](https://fakestoreapi.com/).
 
-First, run the development server:
+## Run locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000). Run `npm run lint` and `npm run build` to validate the project.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Implementation
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Client-side product loading, category filtering, and `IntersectionObserver`-based incremental display.
+- Responsive product grid with reusable product tiles.
+- Rich content is configured in `app/config/richContent.ts`. Change `afterRow` there to reposition a banner; rich component types are registered in `app/components/rich-content/RichContentRenderer.tsx`.
 
-## Learn More
+## AI tools and validation
 
-To learn more about Next.js, take a look at the following resources:
+Used GitHub Copilot in VS Code for requirement breakdown, implementation, and iteration. Validated with ESLint, a production build, and browser checks covering filtering, incremental loading, responsive layouts, rich-content placement, API failure/retry, and empty results.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Known limitations
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Add to Cart is presentational; there is no cart functionality.
+- The app fetches the complete, finite Fake Store catalog in the browser. Infinite scrolling reveals the fetched products progressively; it does not request additional API pages.
+- Category options are derived from product data. The rich-content registry currently contains only the promotional banner.
+- No automated test suite is included.
 
-## Deploy on Vercel
+## Recording checklist
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Record the development session continuously with screen and microphone. In the final five minutes, demonstrate filtering and scrolling, move the banner by editing `afterRow`, explain the component registry, and discuss limitations.
